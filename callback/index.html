@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tesla OAuth callback</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 44rem; margin: 3rem auto; padding: 0 1.5rem; color: #111; }
+    label { display: block; margin-top: 1.5rem; font-size: 0.9rem; color: #555; text-transform: uppercase; letter-spacing: 0.04em; }
+    .value { font-size: 2.25rem; font-weight: 700; word-break: break-all; margin: 0.35rem 0 0; }
+    .empty { color: #888; font-weight: 500; font-size: 1.5rem; }
+  </style>
+</head>
+<body>
+  <h1>Tesla sign-in callback</h1>
+  <p>Copy the values below and paste them into chat. Do not share them with anyone else.</p>
+  <label>code</label>
+  <p id="code" class="value empty">(none)</p>
+  <label>state</label>
+  <p id="state" class="value empty">(none)</p>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    function show(id, value) {
+      const el = document.getElementById(id);
+      if (value) {
+        el.textContent = value;
+        el.classList.remove('empty');
+      }
+    }
+    show('code', params.get('code'));
+    show('state', params.get('state'));
+  </script>
+</body>
+</html>
